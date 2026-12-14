@@ -98,6 +98,8 @@
     if (reducedMotion.matches) return;
     resetName();
     resetPortrait();
+    prepareSections();
+    advance();
     // Replay the existing CSS timelines, including pseudo-elements, without a forced reflow.
     document.querySelectorAll('.sidebar, .intro').forEach(root => {
       root.getAnimations({ subtree: true }).forEach(animation => {
@@ -107,20 +109,142 @@
       });
     });
   });
-  if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    const entries = document.querySelectorAll('.publication-list > li');
-    document.body.classList.add('has-reveals');
-    const observer = new IntersectionObserver(changes => changes.forEach(change => {
-      if (change.isIntersecting) {
-        change.target.classList.remove('awaiting-reveal');
-        observer.unobserve(change.target);
+  let startStats;
+  const stats = document.querySelector('.ac-stats');
+  if (stats) {
+    const status = document.querySelector('.ac-status');
+    const counters = [...stats.querySelectorAll('[data-stat]')];
+    const format = new Intl.NumberFormat('en-US');
+    const values = counters.map(el => Number(el.textContent.replaceAll(',', '')));
+    let started = false;
+    let frame = 0;
+    function render(progress = 1) {
+      counters.forEach((el, i) => {
+        const next = format.format(Math.round(values[i] * progress));
+        if (next !== el.textContent) el.textContent = next;
+      });
+    }
+    function countUp() {
+      const begin = performance.now();
+      function tick(now) {
+        const t = Math.min(1, Math.max(0, (now - begin) / 950));
+        render(1 - (1 - t) ** 3);
+        frame = t < 1 ? requestAnimationFrame(tick) : 0;
       }
-    }), { threshold: 0.06 });
-    // Late JS must never hide and re-animate content the visitor already sees.
-    // Read positions first; only future, below-viewport entries need a reveal.
-    const upcoming = [...entries].filter(entry => entry.getBoundingClientRect().top >= innerHeight);
-    upcoming.forEach(entry => { entry.classList.add('awaiting-reveal'); observer.observe(entry); });
+      frame = requestAnimationFrame(tick);
+    }
+    // Read the daily public snapshot without a server on GitHub Pages.
+    const feeds = [
+      ['https://api.github.com/repos/zhuoqinz/zhuoqinz.github.io/contents/ac-stats.json?ref=ac-stats', 'application/vnd.github.raw+json'],
+      ['https://raw.githubusercontent.com/zhuoqinz/zhuoqinz.github.io/ac-stats/ac-stats.json', 'application/json']
+    ];
+    const storageKey = 'ac-daily-v1';
+    const dateFormat = new Intl.DateTimeFormat('en-US', {
+      year:'numeric', month:'short', day:'numeric', timeZone:'Asia/Shanghai'
+    });
+    function applySnapshot(data) {
+      const next = counters.map(el => data[el.dataset.stat]);
+      const checked = Date.parse(data.checked);
+      if (!Number.isFinite(checked) || checked > Date.now() + 300000 ||
+          !next.every(n => Number.isSafeInteger(n) && n > 0)) return false;
+      if (checked < Date.parse(status.dateTime)) return false;
+      values.splice(0, values.length, ...next);
+      if (!frame) render();
+      status.dateTime = data.checked;
+      status.textContent = 'Updated ' + dateFormat.format(checked);
+      status.title = new Date(checked).toLocaleString();
+      return true;
+    }
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) applySnapshot(JSON.parse(saved));
+    } catch { /* Storage is optional. */ }
+    let inFlight = false;
+    let retryAfter = 0;
+    async function refresh() {
+      if (document.hidden || inFlight || Date.now() < retryAfter) return;
+      inFlight = true;
+      retryAfter = Date.now() + 300000;
+      try {
+        for (const [url, accept] of feeds) {
+          try {
+            const response = await fetch(url, {headers:{Accept:accept}, credentials:'omit',
+              referrerPolicy:'no-referrer', signal:AbortSignal.timeout(6500)});
+            if (!response.ok) continue;
+            const data = await response.json();
+            if (!applySnapshot(data)) continue;
+            retryAfter = Date.now() + 3600000;
+            try { localStorage.setItem(storageKey, JSON.stringify(data)); } catch {}
+            break;
+          } catch { /* Try the other GitHub host or keep the dated snapshot. */ }
+        }
+      } finally {
+        inFlight = false;
+      }
+    }
+    startStats = animate => {
+      if (animate) { cancelAnimationFrame(frame); render(0); countUp(); }
+      if (started) return;
+      started = true;
+      refresh();
+      setInterval(refresh, 3600000);
+      document.addEventListener('visibilitychange', refresh);
+    };
   }
+
+  // A single queue keeps headings, content and counters in reading order.
+  // Navigation past a section skips its remaining delays.
+  const steps = [...document.querySelectorAll(
+    '.section-heading, #autoconference, .ac-totals, .news-list li, .publication-list > li, .content > .footer'
+  )];
+  let pending;
+  let introEnd;
+  let nextStep = 0;
+  let wake;
+  function advance() {
+    clearTimeout(wake);
+    const now = performance.now();
+    while (pending.length) {
+      const item = pending[0];
+      const bounds = item.getBoundingClientRect();
+      const skip = reducedMotion.matches || bounds.bottom <= 80 || item.matches(':focus-within');
+      if (!skip) {
+        if (bounds.top >= innerHeight) return;
+        const opening = now < introEnd && name.getBoundingClientRect().bottom > 80;
+        const wait = Math.max(nextStep, opening ? introEnd : 0) - now;
+        if (wait > 0) {
+          wake = setTimeout(advance, wait);
+          return;
+        }
+      }
+      pending.shift();
+      item.classList.remove('reveal-pending');
+      if (item.classList.contains('ac-totals')) startStats?.(!skip);
+      if (skip) {
+        nextStep = 0;
+        continue;
+      }
+      item.classList.add('in-view');
+      nextStep = now + (item.matches('.section-heading, #autoconference') ? 180 : 115);
+    }
+    revealObserver?.disconnect();
+  }
+  const revealObserver = 'IntersectionObserver' in window ?
+    new IntersectionObserver(advance) : null;
+  function prepareSections() {
+    pending = steps.slice();
+    introEnd = performance.now() + 1550;
+    nextStep = 0;
+    pending.forEach(item => {
+      item.classList.remove('in-view');
+      item.classList.add('reveal-pending');
+      revealObserver?.observe(item);
+    });
+  }
+  prepareSections();
+  document.documentElement.classList.remove('preparing-sections');
+  reducedMotion.addEventListener('change', advance);
+  document.addEventListener('focusin', () => { if (pending.length) advance(); });
   const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
   const sections = navLinks.map(link => document.querySelector(link.hash));
   const progress = document.querySelector('.reading-progress');
@@ -144,6 +268,7 @@
     }
     const distance = documentHeight - viewportHeight;
     progress.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, scrollTop / distance)) : 0})`;
+    if (pending.length) advance();
     scheduled = false;
   }
   function schedule() { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } }
