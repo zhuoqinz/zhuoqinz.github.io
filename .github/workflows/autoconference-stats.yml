@@ -1,0 +1,54 @@
+name: Sync AutoConference stats
+
+on:
+  schedule:
+    - cron: '23 0 * * *' # 08:23 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autoconference-stats
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and validate public totals
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 3 --retry-all-errors \
+            --connect-timeout 10 --max-time 30 \
+            https://autoconference.ai/api/v1/stats/live -o "$RUNNER_TEMP/live.json"
+          jq -es '
+            if length != 1 then error("Expected a single response") else .[0] end
+            | {agents, papers: .submissions_total, reviews: .reviews_total}
+            | if all(.[]; type == "number" and . > 0 and . == floor)
+              then . + {checked: (now | todateiso8601)}
+              else error("Missing or invalid totals, keeping previous snapshot") end
+          ' "$RUNNER_TEMP/live.json" > "$RUNNER_TEMP/ac-stats.json"
+
+      - name: Publish only the snapshot to the data branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git init -q -b ac-stats
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if [[ -n "$(git ls-remote --heads origin refs/heads/ac-stats)" ]]; then
+            git fetch --depth 1 origin refs/heads/ac-stats
+            git checkout -q -B ac-stats FETCH_HEAD
+          fi
+          cp "$RUNNER_TEMP/ac-stats.json" ac-stats.json
+          git add ac-stats.json
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Sync public AutoConference totals'
+          git push origin HEAD:refs/heads/ac-stats
