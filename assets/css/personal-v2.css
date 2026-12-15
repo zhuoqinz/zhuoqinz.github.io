@@ -134,18 +134,28 @@ body{background:radial-gradient(ellipse at 70% 4%,#f1e4e230,transparent 40%),var
   .ac-join::before{display:none}
 }
 .news-list{list-style:none;padding:0;margin:0}
-.news-list li{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:16px 0}
+.news-list li{display:grid;grid-template-columns:111px 1fr;gap:9px;padding:16px 0}
 .news-list li+li{border-top:1px solid var(--line)}
-.news-list time{white-space:nowrap;color:#82656b;font:italic 15px/25.5px var(--serif)}
+.news-meta{display:flex;align-self:start;align-items:center;justify-content:space-between}
+.news-icon,.news-horn{flex:none;width:18px;height:16px}
+/* Center the horn body on the paper column, letting only the sound waves extend into the gap. */
+.news-horn{overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+  .news-list .in-view .sound-wave{animation:news-sound .36s ease-out .32s backwards}
+  .news-list .in-view .sound-wave+.sound-wave{animation-delay:.46s}
+  @keyframes news-sound{from{opacity:0;transform:translateX(-1.5px)}to{opacity:1;transform:none}}
+}
+.news-list time{display:inline-grid;grid-template-columns:4px 1fr 4px;align-items:center;width:5.6em;text-align:center;white-space:nowrap;color:#79535c;font:italic 15px/25.5px var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.news-list time::before,.news-list time::after{content:"";box-sizing:border-box;height:1.06em;border:1px solid #bd929a}
+.news-list time::before{border-right:0}
+.news-list time::after{border-left:0}
 .publication-list>li:target::before{transform:scaleY(1)}
 @media(min-width:601px) and (max-width:800px){.nav-links{gap:18px}.nav{gap:15px}}
-@media(max-width:850px){
-  .news-list li{grid-template-columns:76px 1fr}
-}
 @media(max-width:600px){
   .nav-links{gap:clamp(8px,3.4vw,20px);justify-content:space-between;max-width:380px}
   .ac-section,.news-section{margin-bottom:39px}
   .news-list li{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .news-meta{justify-content:flex-start;gap:8px}
   .news-list time{font-size:14px;line-height:1.4}
   .ac-byline h3{font-size:23px}
   .ac-stats dt{font-size:12px;max-width:9ch}
