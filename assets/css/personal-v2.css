@@ -183,8 +183,82 @@ body{background:radial-gradient(ellipse at 70% 4%,#f1e4e230,transparent 40%),var
   .publication-list>li.in-view{transition:none;animation:paper-enter .6s ease backwards}
   @keyframes paper-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 }
+.profile-mail{--link-ink:#407d79}
+.profile-github{--link-ink:#363342}
+.profile-linkedin{--link-ink:#0a66c2}
+.profile-x{--link-ink:#242328}
+.cv-link{--link-ink:#b4324a}
+.profile-links svg,.cv-link svg{width:16px;height:16px;color:var(--link-ink);stroke:none;transition:transform .2s}
+.profile-github svg{fill:currentColor;stroke:currentColor;stroke-width:1.1}
+.profile-links{gap:8px;margin-top:20px;padding-top:18px}
+.profile-links a,.cv-link{
+  justify-content:center;gap:7px;width:100%;min-height:35px;
+  font-size:13.5px;color:#625b5d;white-space:nowrap;
+  background:#ffffff80;border:1px solid #e4deda;border-radius:8px;
+  outline-offset:2px;transition:color .2s,border-color .2s,background-color .2s,box-shadow .2s,transform .22s ease-out;
+}
+.cv-link{margin-top:8px}
+.profile-links a:focus-visible,.cv-link:focus-visible{color:var(--link-ink);outline-color:var(--link-ink)}
+@media(hover:hover) and (pointer:fine){
+  .profile-links a:hover,.cv-link:hover{
+    color:var(--link-ink);border-color:color-mix(in srgb,var(--link-ink) 38%,var(--paper));
+    background-color:color-mix(in srgb,var(--link-ink) 5%,white);
+    box-shadow:0 4px 10px color-mix(in srgb,var(--link-ink) 10%,transparent);
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  .profile-links li,.cv-link{animation:link-appear .42s cubic-bezier(.2,.7,.25,1) both;animation-delay:.65s}
+  .profile-links li:nth-child(2){animation-delay:.71s}
+  .profile-links li:nth-child(3){animation-delay:.77s}
+  .profile-links li:nth-child(4){animation-delay:.83s}
+  .cv-link{animation-delay:.89s}
+  @keyframes link-appear{from{opacity:0;translate:0 6px}}
+  @media(hover:hover) and (pointer:fine){
+    .profile-links a:hover,.cv-link:hover{transform:translateY(-2px)}
+    .profile-links a:hover svg,.cv-link:hover svg{transform:scale(1.09) rotate(-5deg)}
+  }
+  .profile-links a:active,.cv-link:active{transform:scale(.97);transition-duration:.09s}
+}
+@media(min-width:801px) and (max-width:1050px){
+  .profile-links a,.cv-link{gap:4px;font-size:12.5px;min-height:32px}
+}
+@media(min-width:601px) and (max-width:800px){
+  .profile-links a,.cv-link{justify-content:flex-start;padding-left:17px;min-height:31px}
+}
+@media(max-width:600px){
+  .profile-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:159px;margin-top:12px;padding:0}
+  .profile-links a{font-size:0;gap:0;min-height:30px}
+  .cv-link{max-width:159px;min-height:30px;font-size:12px;gap:5px;margin-top:6px}
+}
 /* Keep the short profile facts on separate single lines when space permits. */
 .campus-link{font-weight:500}
 @media(min-width:1051px){.affiliation{font-size:13px}.campus-link{font-size:14px}}
 @media(min-width:1051px) and (max-width:1299px){.page{grid-template-columns:220px minmax(0,1fr);gap:35px}.portrait-arrival{max-width:190px}}
 @media(prefers-reduced-motion:reduce){.signal-travel,.signal-ring{display:none}.replay-intro{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Both the inlined homepage and the CV use these same-origin fonts. */
+@font-face{font-family:Newsreader;src:url(/assets/fonts/newsreader/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/assets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--serif:Newsreader,Georgia,serif;--body-face:"DM Sans","Segoe UI",sans-serif}
+body{font-family:var(--body-face)}
+.intro-slogan{font-family:var(--body-face);font-size:clamp(20px,1.78vw,25px);letter-spacing:-.026em;line-height:1.55}
+.intro h1{font-weight:460;letter-spacing:-.032em}
+.section-heading h2,.about-details h2,.ac-byline h3,.cv-body .cv-heading h1{font-weight:485}
+.slogan-focus{font-weight:590}
+.paper-title{font-weight:505;letter-spacing:-.012em;font-size:21px}
+.intro .about-details p{color:#4b4649;font-size:16px;line-height:1.69;text-wrap:pretty}
+.intro .intro-copy{margin-bottom:10px}
+.intro-copy strong{color:inherit;font-weight:475}
+.intro-copy .cmu-inline:not(:hover){color:#a5293e}
+.intro-copy .scottie{width:1.29em;height:1.06em;vertical-align:-.17em}
+.intro-direction [data-topic]{color:inherit}
+.news-list p,.ac-copy p{font-size:15px;line-height:1.65}
+.authors{font-size:13.5px;line-height:1.68}
+.venue{font-size:12.5px}
+@media(max-width:800px){
+  .paper-title{font-size:20px}
+}
+@media(max-width:600px){
+  .intro h1{font-size:min(9.05vw,49px)}
+  .nav-links{gap:6px}
+}
