@@ -58,21 +58,34 @@ body{background:radial-gradient(ellipse at 70% 4%,#f1e4e230,transparent 40%),var
 .name-heading .name-dot{animation-delay:1.3s;margin-left:.06em;letter-spacing:0;flex-shrink:0}
 .intro-topline{justify-content:flex-end;min-height:30px}
 .intro-slogan{font:400 clamp(21px,1.85vw,26px)/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-.35px;color:#514b4e;max-width:830px;margin:0;animation:copy-enter .9s .75s both}
-.slogan-focus{color:#383137;font-weight:550;text-decoration:none;padding:0 .025em;margin:0 -.025em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background-image:linear-gradient(#66515c14,#66515c14),linear-gradient(#a55d6a55,#a55d6a55);background-position:0 91%,0 100%;background-repeat:no-repeat;background-size:100% .22em,100% 1px;transition:color .2s,background-size .2s;animation:emphasis-in .65s var(--emphasis-delay,1.8s) backwards}
-[data-focus-group="perception"]{--emphasis-delay:1.8s}
-[data-focus-group="prediction"]{--emphasis-delay:2.2s}
-[data-focus-group="reliability"]{--emphasis-delay:2.6s}
-.slogan-focus:hover,.slogan-focus:focus-visible,.slogan-focus.is-linked{color:#383137;background-size:100% .65em,100% 2px}
+.intro-slogan,.intro-direction{text-wrap:balance}
+.slogan-focus{color:#383137;font-weight:550;text-decoration:none;transition:color .2s}
+.phrase-start{white-space:nowrap}
+.phrase-mark,.scottie{display:inline-block;vertical-align:-.14em;width:1em;height:.93em;margin-right:.2em;transition:transform .25s}
+.phrase-mark{animation:emphasis-in .6s var(--emphasis-delay) backwards}
+[data-focus-group="perception"],[data-topic="perception"]{--emphasis-delay:1.8s;--accent:#385d7a}
+[data-focus-group="prediction"],[data-topic="prediction"]{--emphasis-delay:2.2s;--accent:#984e32}
+[data-focus-group="reliability"],[data-topic="reliability"]{--emphasis-delay:2.6s;--accent:#326e65}
+.slogan-focus:is(:hover,:focus-visible,.is-linked){color:var(--accent)}
+.slogan-focus:is(:hover,:focus-visible,.is-linked) .phrase-mark{transform:translateY(-.07em) scale(1.09)}
+.intro-copy .cmu-inline{background:none;padding:0;text-decoration:none;transition:color .2s}
+.intro-copy .cmu-inline:hover{color:#921129}
+.scottie{width:1.42em;height:1.17em;vertical-align:-.2em}
+.cmu-inline:is(:hover,:focus-visible) .scottie{transform:translateY(-.1em) rotate(-5deg)}
+.intro-direction [data-topic]{color:#52484d;transition:color .2s}
+.intro:has(#focus-perception.is-linked) [data-topic="perception"],
+.intro:has(#focus-prediction.is-linked) [data-topic="prediction"],
+.intro:has(#focus-reliability.is-linked) [data-topic="reliability"]{color:var(--accent)}
 .interests li[data-focus-group]{position:relative;padding:0;transition:background .2s,border-color .2s;animation:topic-intro-pulse .8s var(--emphasis-delay) backwards;scroll-margin-block:130px}
 .interest-link{display:flex;align-items:center;gap:9px;width:100%;padding:9px 9px 9px 0;color:inherit;border-radius:2px;transition:color .2s}
 .interests li[data-focus-group]::before{content:'';position:absolute;left:-8px;top:10px;bottom:10px;width:2px;background:#9e6370;opacity:0;transform:scaleY(.3);transition:opacity .2s,transform .2s}
 .interests li:hover{color:#3f363b;border-bottom-color:#9e637055}
 .interests li.is-linked{background:linear-gradient(90deg,#66515c0a,transparent);border-bottom-color:#9e637055;color:#3f363b}
-.interest-glyph{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.interest-glyph{width:20px;height:20px;flex:0 0 20px}
 .interests li.is-linked::before{opacity:.8;transform:scaleY(1)}
 .interests li.is-linked .interest-glyph{transform:rotate(-8deg) scale(1.1)}
 .slogan-focus:focus-visible,.interest-link:focus-visible{outline:2px solid #a5263c;outline-offset:5px}
-@keyframes emphasis-in{from{background-size:0 .22em,0 1px}to{background-size:100% .22em,100% 1px}}
+@keyframes emphasis-in{from{opacity:0;transform:translateY(.18em) scale(.85)}to{opacity:1;transform:none}}
 @keyframes topic-intro-pulse{0%,100%{background-color:transparent}40%{background-color:#66515c0a}}
 .about-details{margin-top:31px;padding-top:25px;border-top:1px solid var(--line)}
 .about-details h2{font:400 29px/1.25 var(--serif);letter-spacing:-.5px;color:#3d3135;margin:0 0 17px;animation:copy-enter .9s .9s both}
@@ -227,12 +240,58 @@ body{background:radial-gradient(ellipse at 70% 4%,#f1e4e230,transparent 40%),var
 <symbol id="icon-paper" viewBox="0 0 24 24">
       <path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 12h8M8 16h6"></path>
     </symbol>
-<symbol id="icon-eye" viewBox="0 0 24 24">
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle>
+    <symbol id="icon-globe" viewBox="0 0 28 26">
+      <circle cx="14" cy="13" r="11.6" fill="#6094b6"/>
+      <path fill="#94bad3" d="M3 9.3A11.6 11.6 0 0 1 20.7 3.5Q18 15 5 17Z"/>
+      <path fill="#a2c7ac" d="M3 9.4a11.6 11.6 0 0 1 11-8l1.4 2.1-3.7 1.8-1.2 3.2-3.3.4-1.7 2.9Z"/>
+      <path fill="#c0d9b5" d="m5 12 4-.9 2.6 2.3 3 .6-.4 2.5-2.9 1.9-1 3.4-1.8-2.5-.3-3.2-2.7-1.5Z"/>
+      <path fill="#8ab998" d="m19 5 3.3-.1a11.6 11.6 0 0 1 1.5 14.3l-3-1.6-.9-2.9-3.8-1.1.4-3.1 2.3-1.6-1.3-1.8Z"/>
+      <path fill="#264b70" opacity=".2" d="M21 3.7A11.6 11.6 0 0 1 6 21.4C17.5 24 25 14 21 3.7Z"/>
+      <path d="M5.8 8.3Q7.4 5.1 11 4" stroke="#fff" opacity=".75" stroke-width="1.6" fill="none" stroke-linecap="round"/>
     </symbol>
-<symbol id="icon-shield" viewBox="0 0 24 24">
-      <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"></path><path d="m8 12 3 3 5-6"></path>
+    <symbol id="icon-comet" viewBox="0 0 28 26">
+      <path fill="#b75e38" d="M.7 23.5Q4 10 20 7.6l.5 4.1Q8.7 12.8.7 23.5Z"/>
+      <path fill="#edaa51" d="M6.3 24Q8.6 15.2 20 11.2l1.2 2.6Q12 16.7 6.3 24Z"/>
+      <path fill="#f2cb82" d="M2.2 13.6Q5.2 7 13.8 5.3l.4 1.7Q8 8.4 2.2 13.6Z"/>
+      <path fill="#efa636" stroke="#fffaf2" stroke-width="1.1" stroke-linejoin="round" d="m20.3.9 2.1 5 5 .9-3.8 3.5.7 5.1-4.6-2.6-4.7 2.1 1.2-5.2-3.5-3.8 5.1-.3Z"/>
+      <path fill="#ffda81" d="m20.3 2.1-.6 6.7-5.8-2.5 4.3-.3Z"/>
     </symbol>
+    <symbol id="icon-compass" viewBox="0 0 28 26">
+      <circle cx="14" cy="13" r="11.6" fill="#356e69"/>
+      <circle cx="14" cy="13" r="9.45" fill="#d8ece3"/>
+      <path stroke="#638d85" stroke-width="1.2" d="M14 3v3M14 20v3M4 13h3m14 0h3"/>
+      <path fill="#34716c" d="m20.4 5.9-4 9.2-4.8-4.2Z"/>
+      <path fill="#ce7151" d="m7.6 20.1 4-9.2 4.8 4.2Z"/>
+      <circle cx="14" cy="13" r="1.55" fill="#fffdfa"/>
+    </symbol>
+    <symbol id="icon-glasses" viewBox="0 0 24 24">
+      <path d="M1.5 10 4 5.5h2.5M22.5 10 20 5.5h-2.5" fill="none" stroke="#6d899f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path fill="#9bc6dc" stroke="#354f68" stroke-width="1.8" stroke-linejoin="round" d="M1.5 9h8l.5 3.6C10 19 2.3 19 2 14ZM22.5 9h-8l-.5 3.6c0 6.4 7.7 6.4 8 1.4Z"/>
+      <path d="M9.8 11.6q2.2-2 4.4 0" fill="none" stroke="#354f68" stroke-width="1.8"/>
+      <path d="m6 11-2 2m14-2-2 2" stroke="#edfaff" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="21" cy="9.4" r="1.35" fill="#dca149" stroke="#354f68" stroke-width=".65"/>
+    </symbol>
+    <symbol id="icon-chip" viewBox="0 0 24 24">
+      <path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3" fill="none" stroke="#57877f" stroke-width="1.8" stroke-linecap="round"/>
+      <rect x="4" y="4" width="16" height="16" rx="3" fill="#356c65"/>
+      <rect x="6" y="6" width="12" height="12" rx="1.8" fill="#69a597"/>
+      <path d="m8.7 12 2.3 2.4 4.4-4.8" fill="none" stroke="#fffefa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-world" viewBox="0 0 24 24">
+        <path fill="#d58754" d="M12 1 22 6.6v10.8L12 23 2 17.4V6.6Z"/>
+        <path fill="#f5cb95" d="M12 1 22 6.6l-10 5.6L2 6.6Z"/>
+        <path fill="#eaa66b" d="m2 6.6 10 5.6V23L2 17.4Z"/>
+        <path fill="#af6144" d="M12 12.2 22 6.6v10.8L12 23Z"/>
+        <path fill="none" stroke="#ffedcf" stroke-width="1.15" stroke-linejoin="round" d="M2 6.6 12 12.2 22 6.6M12 12.2V23"/>
+      </symbol>
+      <symbol id="icon-multimodal" viewBox="0 0 24 24">
+        <rect x="1" y="2.5" width="17" height="15" rx="2.4" fill="#64879c"/>
+        <rect x="2.5" y="4" width="14" height="12" rx="1.1" fill="#dfeef3"/>
+        <circle cx="6" cy="7.3" r="1.65" fill="#e3a251"/>
+        <path fill="#60938b" d="m2.5 14.1 4.3-4.2 2.8 2.6 4.5-5.1 2.4 2.8V16h-14Z"/>
+        <path fill="#84719d" stroke="#fcfbf9" stroke-width="1.2" stroke-linejoin="round" d="M11 9h10a2.5 2.5 0 0 1 2.5 2.5v6A2.5 2.5 0 0 1 21 20h-4.5L12 23v-3h-1a2.5 2.5 0 0 1-2.5-2.5v-6A2.5 2.5 0 0 1 11 9Z"/>
+        <path stroke="#fff" stroke-width="1.4" stroke-linecap="round" d="M12.4 13h7.2m-7.2 3h4.6"/>
+      </symbol>
     <symbol id="icon-mail" viewBox="0 0 24 24">
       <path d="M4 6.5h16v11H4z"></path>
       <path d="m4.5 7 7.5 6 7.5-6"></path>
@@ -279,19 +338,25 @@ body{background:radial-gradient(ellipse at 70% 4%,#f1e4e230,transparent 40%),var
     <section id="about" class="intro section">
       <div class="intro-topline"><button class="replay-intro" type="button" aria-label="Replay introduction animation" title="Replay introduction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
       <h1 class="name-heading" aria-label="Zhuoqing Zhong"><span class="name-word" aria-hidden="true"><span class="letter-mask is-initial"><span class="name-glyph" style="--i:0"><span class="glyph-ink">Z</span></span></span><span class="letter-mask"><span class="name-glyph" style="--i:1"><span class="glyph-ink">h</span></span></span><span class="letter-mask"><span class="name-glyph" style="--i:2"><span class="glyph-ink">u</span></span></span><span class="letter-mask"><span class="name-glyph" style="--i:3"><span class="glyph-ink">o</span></span></span><span class="letter-mask"><span class="name-glyph" style="--i:4"><span class="glyph-ink">q</span></span></span><span class="letter-mask"><span class="name-glyph" style="--i:5"><span class="glyph-ink">i</span></span></span><span class="letter-mask"><span class="name-glyph" style="--i:6"><span class="glyph-ink">n</span></span></span><span class="letter-mask is-terminal"><span class="name-glyph" style="--i:7"><span class="glyph-ink">g</span></span></span></span><span class="name-space" aria-hidden="true"> </span><span class="name-word" aria-hidden="true"><span class="letter-mask is-initial"><span class="name-glyph" style="--i:8"><span class="glyph-ink">Z</span></span></span><span class="letter-mask"><span class="name-glyph" style="--i:9"><span class="glyph-ink">h</span></span></span><span class="letter-mask"><span class="name-glyph" style="--i:10"><span class="glyph-ink">o</span></span></span><span class="letter-mask"><span class="name-glyph" style="--i:11"><span class="glyph-ink">n</span></span></span><span class="letter-mask is-terminal"><span class="name-glyph" style="--i:12"><span class="glyph-ink">g</span></span></span><span class="name-dot">.</span></span></h1>
-      <p class="intro-slogan">I want to build AI that <a class="slogan-focus" id="focus-perception" href="#interest-egocentric" data-focus-group="perception">understands the world as we experience it</a> and <a class="slogan-focus" id="focus-prediction" href="#interest-world" data-focus-group="prediction">anticipates what comes next</a>, so we can <a class="slogan-focus" id="focus-reliability" href="#interest-reliable" data-focus-group="reliability">rely on it</a> in everyday life.</p>
+      <p class="intro-slogan">I want to build AI that <a class="slogan-focus" id="focus-perception" href="#interest-egocentric" data-focus-group="perception"><span class="phrase-start"><svg class="phrase-mark" viewBox="0 0 28 26" aria-hidden="true"><use href="#icon-globe"></use></svg>understands</span> the world as we experience it</a> and <a class="slogan-focus" id="focus-prediction" href="#interest-world" data-focus-group="prediction"><span class="phrase-start"><svg class="phrase-mark" viewBox="0 0 28 26" aria-hidden="true"><use href="#icon-comet"></use></svg>anticipates</span> what comes next</a>, so we can <a class="slogan-focus" id="focus-reliability" href="#interest-reliable" data-focus-group="reliability"><span class="phrase-start"><svg class="phrase-mark" viewBox="0 0 28 26" aria-hidden="true"><use href="#icon-compass"></use></svg>rely on it</span></a> in everyday life.</p>
       <div class="about-details">
         <h2>About</h2>
-        <p class="intro-copy intro-enter">I am a master's student in <strong>Electrical and Computer Engineering</strong> at <a href="https://www.cmu.edu/">Carnegie Mellon University</a>.</p>
-        <p class="intro-direction">My research interests include egocentric vision-language models, world models, and multimodal learning, with an emphasis on reliability in real-world settings.</p>
+        <p class="intro-copy intro-enter">I am a master's student in <strong>Electrical and Computer Engineering</strong> at <a class="cmu-inline" href="https://www.cmu.edu/"><span class="phrase-start"><svg class="scottie" viewBox="0 0 34 28" aria-hidden="true">
+          <path fill="#302d33" d="M11 9C16 10 21 9 25 10Q29 10 30 4Q33 5 30 11L31 14 30 21 29 21 29 25H23L24 23 23 19Q19 20 15 19L15 25H9L10 22 9 16 7 17 7 15 4 17 4 15 2 16 1 9 6 8 7 2 11 6 15 1 15 8Z"/>
+          <path fill="#57535a" d="m16 12 9-1q4 0 4 4l-3-1-1 1-5-1-2 1Z"/>
+          <path d="m10.7 15.7 4.4-7" stroke="#c41230" stroke-width="3.3"/>
+          <path fill="#aa1028" d="m14 11 6 4-1 3-6-5Z"/>
+          <circle cx="7.6" cy="9.6" r="1" fill="#fff"/>
+        </svg>Carnegie</span> Mellon University</a>.</p>
+        <p class="intro-direction">My research interests include <span data-topic="perception">egocentric vision-language models</span>, <span data-topic="prediction">world models</span>, and <span data-topic="perception">multimodal learning</span>, with an emphasis on <span data-topic="reliability">reliability in real-world settings</span>.</p>
       </div>
       <div class="interests">
         <h2>Research interests</h2>
         <ul>
-          <li id="interest-egocentric" data-focus-group="perception"><a class="interest-link" href="#focus-perception" data-focus-group="perception"><svg class="interest-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-eye"></use></svg>Egocentric Vision-Language Models</a></li>
-          <li id="interest-world" data-focus-group="prediction"><a class="interest-link" href="#focus-prediction" data-focus-group="prediction"><svg class="interest-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12 3 7m9 5v10M7.5 4.5l9 5"></path></svg>World Models</a></li>
-          <li id="interest-multimodal" data-focus-group="perception"><a class="interest-link" href="#focus-perception" data-focus-group="perception"><svg class="interest-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17H2V3h15v4M3 14l4-5 3 4M11 9h11v9h-5l-4 3v-3h-2V9Zm3 3h5m-5 3h3"></path><circle cx="12" cy="6" r="1"></circle></svg>Multimodal Learning</a></li>
-          <li id="interest-reliable" data-focus-group="reliability"><a class="interest-link" href="#focus-reliability" data-focus-group="reliability"><svg class="interest-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shield"></use></svg>Reliable AI</a></li>
+          <li id="interest-egocentric" data-focus-group="perception"><a class="interest-link" href="#focus-perception" data-focus-group="perception"><svg class="interest-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-glasses"></use></svg>Egocentric Vision-Language Models</a></li>
+          <li id="interest-world" data-focus-group="prediction"><a class="interest-link" href="#focus-prediction" data-focus-group="prediction"><svg class="interest-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-world"></use></svg>World Models</a></li>
+          <li id="interest-multimodal" data-focus-group="perception"><a class="interest-link" href="#focus-perception" data-focus-group="perception"><svg class="interest-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-multimodal"></use></svg>Multimodal Learning</a></li>
+          <li id="interest-reliable" data-focus-group="reliability"><a class="interest-link" href="#focus-reliability" data-focus-group="reliability"><svg class="interest-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chip"></use></svg>Reliable AI</a></li>
         </ul>
       </div>
     </section>

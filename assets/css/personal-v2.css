@@ -23,21 +23,34 @@ body{background:radial-gradient(ellipse at 70% 4%,#f1e4e230,transparent 40%),var
 .name-heading .name-dot{animation-delay:1.3s;margin-left:.06em;letter-spacing:0;flex-shrink:0}
 .intro-topline{justify-content:flex-end;min-height:30px}
 .intro-slogan{font:400 clamp(21px,1.85vw,26px)/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-.35px;color:#514b4e;max-width:830px;margin:0;animation:copy-enter .9s .75s both}
-.slogan-focus{color:#383137;font-weight:550;text-decoration:none;padding:0 .025em;margin:0 -.025em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background-image:linear-gradient(#66515c14,#66515c14),linear-gradient(#a55d6a55,#a55d6a55);background-position:0 91%,0 100%;background-repeat:no-repeat;background-size:100% .22em,100% 1px;transition:color .2s,background-size .2s;animation:emphasis-in .65s var(--emphasis-delay,1.8s) backwards}
-[data-focus-group="perception"]{--emphasis-delay:1.8s}
-[data-focus-group="prediction"]{--emphasis-delay:2.2s}
-[data-focus-group="reliability"]{--emphasis-delay:2.6s}
-.slogan-focus:hover,.slogan-focus:focus-visible,.slogan-focus.is-linked{color:#383137;background-size:100% .65em,100% 2px}
+.intro-slogan,.intro-direction{text-wrap:balance}
+.slogan-focus{color:#383137;font-weight:550;text-decoration:none;transition:color .2s}
+.phrase-start{white-space:nowrap}
+.phrase-mark,.scottie{display:inline-block;vertical-align:-.14em;width:1em;height:.93em;margin-right:.2em;transition:transform .25s}
+.phrase-mark{animation:emphasis-in .6s var(--emphasis-delay) backwards}
+[data-focus-group="perception"],[data-topic="perception"]{--emphasis-delay:1.8s;--accent:#385d7a}
+[data-focus-group="prediction"],[data-topic="prediction"]{--emphasis-delay:2.2s;--accent:#984e32}
+[data-focus-group="reliability"],[data-topic="reliability"]{--emphasis-delay:2.6s;--accent:#326e65}
+.slogan-focus:is(:hover,:focus-visible,.is-linked){color:var(--accent)}
+.slogan-focus:is(:hover,:focus-visible,.is-linked) .phrase-mark{transform:translateY(-.07em) scale(1.09)}
+.intro-copy .cmu-inline{background:none;padding:0;text-decoration:none;transition:color .2s}
+.intro-copy .cmu-inline:hover{color:#921129}
+.scottie{width:1.42em;height:1.17em;vertical-align:-.2em}
+.cmu-inline:is(:hover,:focus-visible) .scottie{transform:translateY(-.1em) rotate(-5deg)}
+.intro-direction [data-topic]{color:#52484d;transition:color .2s}
+.intro:has(#focus-perception.is-linked) [data-topic="perception"],
+.intro:has(#focus-prediction.is-linked) [data-topic="prediction"],
+.intro:has(#focus-reliability.is-linked) [data-topic="reliability"]{color:var(--accent)}
 .interests li[data-focus-group]{position:relative;padding:0;transition:background .2s,border-color .2s;animation:topic-intro-pulse .8s var(--emphasis-delay) backwards;scroll-margin-block:130px}
 .interest-link{display:flex;align-items:center;gap:9px;width:100%;padding:9px 9px 9px 0;color:inherit;border-radius:2px;transition:color .2s}
 .interests li[data-focus-group]::before{content:'';position:absolute;left:-8px;top:10px;bottom:10px;width:2px;background:#9e6370;opacity:0;transform:scaleY(.3);transition:opacity .2s,transform .2s}
 .interests li:hover{color:#3f363b;border-bottom-color:#9e637055}
 .interests li.is-linked{background:linear-gradient(90deg,#66515c0a,transparent);border-bottom-color:#9e637055;color:#3f363b}
-.interest-glyph{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.interest-glyph{width:20px;height:20px;flex:0 0 20px}
 .interests li.is-linked::before{opacity:.8;transform:scaleY(1)}
 .interests li.is-linked .interest-glyph{transform:rotate(-8deg) scale(1.1)}
 .slogan-focus:focus-visible,.interest-link:focus-visible{outline:2px solid #a5263c;outline-offset:5px}
-@keyframes emphasis-in{from{background-size:0 .22em,0 1px}to{background-size:100% .22em,100% 1px}}
+@keyframes emphasis-in{from{opacity:0;transform:translateY(.18em) scale(.85)}to{opacity:1;transform:none}}
 @keyframes topic-intro-pulse{0%,100%{background-color:transparent}40%{background-color:#66515c0a}}
 .about-details{margin-top:31px;padding-top:25px;border-top:1px solid var(--line)}
 .about-details h2{font:400 29px/1.25 var(--serif);letter-spacing:-.5px;color:#3d3135;margin:0 0 17px;animation:copy-enter .9s .9s both}
