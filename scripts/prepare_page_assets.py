@@ -40,7 +40,7 @@ def build():
         tag = re.sub(r'fetchpriority="[^"]*"', f'fetchpriority="{priority}"', tag)
         return re.sub(r'loading="[^"]*"', f'loading="{loading}"', tag)
     html = re.sub(r'<img\b[^>]*>', paper_policy, html)
-    assert paper_index == 5, paper_index
+    assert paper_index == 6, paper_index
     html = re.sub(
         r'(<link rel="preload" as="image" type="image/avif"[^>]*?)(?: fetchpriority="[^"]*")?>',
         r'\1 fetchpriority="high">', html)

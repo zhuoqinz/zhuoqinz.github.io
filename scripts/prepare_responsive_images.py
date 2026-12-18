@@ -51,7 +51,7 @@ if __name__ == "__main__":
     DEST.mkdir(parents=True, exist_ok=True)
     variants("assets/img/portrait-shirt.webp", (220, 440, 660))
     portrait_avif()
-    for name in ("interactive-omni", "children", "rejection-enhanced", "soccer", "cognitive"):
+    for name in ("medcaseagent", "interactive-omni", "children", "rejection-enhanced", "soccer", "cognitive"):
         # Cover the ~180-250 CSS-pixel desktop figures at 1x/2x/3x without
         # rounding every retina request up to a much larger 640/960px image.
         widths = (240, 320, 480, 560, 640, 800, 960, 2000)
